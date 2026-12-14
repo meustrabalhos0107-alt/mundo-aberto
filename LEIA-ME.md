@@ -1,4 +1,4 @@
-# Rota Fácil — idiomas e educação financeira
+# Mundo Aberto — idiomas e educação financeira
 
 App para estudar **Inglês, Espanhol, Italiano, Coreano** e **Educação Financeira** no notebook, no celular e no tablet, com perfis para **adultos e crianças**.
 
@@ -36,6 +36,6 @@ O conteúdo fica em arquivos simples: `data.js` (inglês), `espanhol.js`, `itali
  c:[['frase no idioma','tradução','emoji opcional']],
  q:[['Pergunta', ['RESPOSTA CERTA','errada','errada'], 'explicação']]}
 ```
-A primeira alternativa de cada pergunta é sempre a correta (o app embaralha). Use um `id` novo e único. Depois de editar, aumente a versão em `sw.js` (`rota-facil-v2`) para os aparelhos baixarem o conteúdo novo.
+A primeira alternativa de cada pergunta é sempre a correta (o app embaralha). Use um `id` novo e único. Depois de editar, aumente a versão em `sw.js` (`mundo-aberto-v5`) para os aparelhos baixarem o conteúdo novo.
 
 O conteúdo de finanças é educativo e geral; regras de impostos e de produtos mudam. Confira sempre as regras atuais.

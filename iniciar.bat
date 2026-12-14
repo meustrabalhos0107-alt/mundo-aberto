@@ -1,8 +1,8 @@
 @echo off
-title Rota Facil
+title Mundo Aberto
 cd /d "%~dp0"
 echo.
-echo  Rota Facil esta rodando em: http://localhost:8080
+echo  Mundo Aberto esta rodando em: http://localhost:8080
 echo  Deixe esta janela aberta enquanto estuda. Para fechar, feche esta janela.
 echo.
 start "" http://localhost:8080

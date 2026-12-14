@@ -263,7 +263,7 @@ function shell() {
   document.body.classList.toggle('kid', p.mode === 'kid');
   document.body.dataset.course = p.course;
   const cur = location.hash.slice(1) || 'home';
-  $('#nav').innerHTML = `<a class="brand" href="#home"><span class="logo">${CN().logo}</span><span>Rota<br>Fácil</span></a>` +
+  $('#nav').innerHTML = `<a class="brand" href="#home"><span class="logo">${CN().logo}</span><span>Mundo<br>Aberto</span></a>` +
     NAV.map(([id, t, i]) => `<a href="#${id}" class="${cur === id ? 'on' : ''}" ${cur === id ? 'aria-current="page"' : ''}>${ico(i)}<span>${t}</span>${id === 'revisar' && due ? `<em>${due}</em>` : ''}</a>`).join('');
   $('#top').innerHTML = `<div class="seg" role="group" aria-label="Curso">${Object.entries(COURSES).map(([k, c]) => `<button data-course="${k}" aria-pressed="${p.course === k}">${c.t}</button>`).join('')}</div>
     <div class="stats"><span title="Dias seguidos">${ico('flame')} ${p.streak}</span><span title="Pontos de experiência">${p.xp} XP</span>
@@ -286,7 +286,7 @@ function welcome() {
   let av = AVATARS[0], mode = 'adult';
   $('#view').innerHTML = `<section class="welcome">
     <div class="ticket hero-ticket"><div class="tk-main">
-      <p class="tk-from">Embarque</p><h1>Rota Fácil</h1>
+      <p class="tk-from">Embarque</p><h1>Mundo Aberto</h1>
       <p class="lead">Inglês e educação financeira em aulas curtas, com áudio, pronúncia corrigida na hora, revisão inteligente e provas. Para adultos e crianças.</p></div>
       <div class="tk-stub"><span>Destino</span><b>Fluência</b></div></div>
     <form id="np" class="panel">
@@ -421,7 +421,7 @@ const VIEWS = {
     $('#addp').onclick = () => { db.current = null; route(); };
     const blob = () => JSON.stringify(db);
     $('#exp').onclick = () => navigator.clipboard.writeText(blob()).then(() => toast('Backup copiado.'), () => { $('#imp').value = blob(); toast('Selecione e copie o texto do campo.'); });
-    $('#dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([blob()], { type: 'application/json' })); a.download = 'rota-facil-backup.json'; a.click(); };
+    $('#dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([blob()], { type: 'application/json' })); a.download = 'mundo-aberto-backup.json'; a.click(); };
     $('#impb').onclick = () => { try { const d = JSON.parse($('#imp').value); if (!Array.isArray(d.profiles)) throw 0; db = d; save(); toast('Backup restaurado.'); route(); } catch (e) { toast('Código de backup inválido.'); } };
     const del = $('#del'); del.onclick = () => {
       if (del.dataset.c) { db.profiles = db.profiles.filter(x => x.id !== p.id); db.current = db.profiles[0]?.id || null; save(); location.hash = 'home'; route(); }
