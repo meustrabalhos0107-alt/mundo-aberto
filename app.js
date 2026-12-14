@@ -21,7 +21,17 @@ const ICON = {
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
   flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/>',
-  slow:'<path d="M4 16h13a3 3 0 0 0 3-3V11M6 16a5 5 0 0 1 10 0"/><circle cx="20" cy="9" r="1.5"/>'
+  slow:'<path d="M4 16h13a3 3 0 0 0 3-3V11M6 16a5 5 0 0 1 10 0"/><circle cx="20" cy="9" r="1.5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  coin:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/>',
+  pie:'<path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/>',
+  bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  down:'<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>'
 };
 const ico = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -40,20 +50,47 @@ const newProfile = (name, mode, avatar) => ({
 
 /* ---------- cursos ---------- */
 const COURSES = {
-  en: { t: 'Inglês', n: 'inglês', logo: 'En', hi: 'Hello! Nice to meet you.', free: 'How are you today?' },
-  es: { t: 'Espanhol', n: 'espanhol', logo: 'Es', hi: '¡Hola! Mucho gusto.', free: '¿Cómo estás hoy?' },
-  it: { t: 'Italiano', n: 'italiano', logo: 'It', hi: 'Ciao! Piacere di conoscerti.', free: 'Come stai oggi?' },
-  ko: { t: 'Coreano', n: 'coreano', logo: '한', hi: '안녕하세요! 만나서 반갑습니다.', free: '안녕하세요' },
-  fin: { t: 'Finanças', n: 'finanças', logo: 'R$', hi: 'Olá! Vamos cuidar bem do seu dinheiro.' }
+  en: { t: 'Inglês', n: 'inglês', logo: 'En', cc: '#2350C8', hi: 'Hello! Nice to meet you.', free: 'How are you today?' },
+  es: { t: 'Espanhol', n: 'espanhol', logo: 'Es', cc: '#D23A2C', hi: '¡Hola! Mucho gusto.', free: '¿Cómo estás hoy?' },
+  it: { t: 'Italiano', n: 'italiano', logo: 'It', cc: '#11845A', hi: 'Ciao! Piacere di conoscerti.', free: 'Come stai oggi?' },
+  ko: { t: 'Coreano', n: 'coreano', logo: '한', cc: '#7A3FD1', hi: '안녕하세요! 만나서 반갑습니다.', free: '안녕하세요' },
+  fin: { t: 'Finanças', n: 'finanças', logo: 'R$', cc: '#C98A0B', hi: 'Olá! Vamos cuidar bem do seu dinheiro.' }
 };
 const ALL = {};
 MODULES.forEach(m => { m.course = m.course || 'en'; m.lessons.forEach((l, i) => { l.m = m; l.i = i; ALL[l.id] = l; }); });
+/* Expert usa tinta escura: no tema escuro ela sumiria, então clareamos. */
+const modColor = m => m.color === '#17192B' ? 'light-dark(#14204A,#C9D2F5)' : m.color;
+
+/* ---------- arte do bilhete: guilhoché (como em passaportes e cédulas) e código de barras ---------- */
+const ART = {};
+function guilloche(seed = 7) {
+  if (ART[seed]) return ART[seed];
+  let paths = '';
+  for (let j = 0; j < 16; j++) {
+    const R = 46 + j * 8.5, a = 5 + (j % 4) * 1.6, n = seed + (j % 3) * 2, ph = j * .37;
+    let d = '';
+    for (let s = 0; s <= 360; s++) {
+      const t = s / 360 * Math.PI * 2, r = R + a * Math.sin(n * t + ph) + a * .5 * Math.cos((n + 5) * t);
+      d += (s ? 'L' : 'M') + (200 + r * Math.cos(t)).toFixed(1) + ' ' + (200 + r * Math.sin(t)).toFixed(1);
+    }
+    paths += `<path d="${d}Z" stroke-width="${j % 4 === 0 ? 1.1 : .6}" opacity="${(.35 + (j % 5) * .13).toFixed(2)}"/>`;
+  }
+  return ART[seed] = `<svg viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">${paths}</svg>`;
+}
+function barcode(str) {
+  let h = 2166136261, x = 4, bars = '';
+  const next = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) % 4 + 1; };
+  for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  while (x < 156) { const w = next(); bars += `<rect x="${x}" y="0" width="${w}" height="40"/>`; x += w + next(); }
+  return `<svg class="barcode" viewBox="0 0 160 40" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${bars}</svg>`;
+}
 const isEn = () => (P()?.course || 'en') === 'en';
 const isLang = () => (P()?.course || 'en') !== 'fin';
 const isKo = () => P()?.course === 'ko';
 const CN = () => COURSES[P()?.course || 'en'];
 const kid = () => P()?.mode === 'kid';
-const mods = () => { const p = P(), ms = MODULES.filter(m => m.course === p.course); const first = ms.find(m => !m.kid); return ms.filter(m => p.mode === 'kid' ? (m.kid || m === first) : !m.kid); };
+const modsOf = c => { const p = P(), ms = MODULES.filter(m => m.course === c); const first = ms.find(m => !m.kid); return ms.filter(m => p.mode === 'kid' ? (m.kid || m === first) : !m.kid); };
+const mods = () => modsOf(P().course);
 const lessons = () => mods().flatMap(m => m.lessons);
 const nextLesson = () => { const p = P(); return lessons().find(l => !p.done[l.id]) || lessons()[0]; };
 const lang = () => ({ en: P()?.voice || 'en-US', es: P()?.esv || 'es-ES', it: 'it-IT', ko: 'ko-KR' })[P()?.course] || 'pt-BR';
@@ -62,8 +99,15 @@ const lang = () => ({ en: P()?.voice || 'en-US', es: P()?.esv || 'es-ES', it: 'i
 function addXP(n) {
   const p = P(), t = today();
   if (p.lastDay !== t) { p.streak = p.lastDay === addDays(-1) ? p.streak + 1 : 1; p.lastDay = t; }
-  p.xp += n; p.days[t] = (p.days[t] || 0) + n; save();
+  const before = p.days[t] || 0;
+  p.xp += n; p.days[t] = before + n; p.best = Math.max(p.best || 0, p.streak); save();
+  if (before < p.goal && p.days[t] >= p.goal) setTimeout(() => { toast(`Meta de hoje cumprida: ${p.goal} XP!`); confetti(); }, run ? 600 : 0);
 }
+const track = ok => { const a = P().acc = P().acc || [0, 0]; a[1]++; if (ok) a[0]++; };
+
+/* ---------- tema ---------- */
+const applyTheme = () => { const t = db.theme || 'auto'; if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; };
+applyTheme();
 const flag = k => { const p = P(), t = today(); p.daily[t] = p.daily[t] || {}; p.daily[t][k] = true; save(); };
 const INT = [0, 1, 2, 4, 7, 15, 30, 60];
 const cardOf = k => { const [lid, a] = k.split('|'); const l = ALL[lid]; return l && l.c.find(c => c[0] === a); };
@@ -236,6 +280,8 @@ function writingTips(text) {
 /* ---------- sons e toast ---------- */
 let actx;
 function beep(ok) {
+  if (P()?.vib !== false && navigator.vibrate) try { navigator.vibrate(ok ? 18 : [30, 50, 30]); } catch (e) {}
+  if (P()?.sfx === false) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     const t = actx.currentTime;
@@ -248,7 +294,11 @@ function beep(ok) {
   } catch (e) {}
 }
 let tt;
-function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+function toast(m, action, fn) {
+  const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt);
+  if (action) { const b = document.createElement('button'); b.textContent = action; b.onclick = () => { t.hidden = true; fn(); }; t.append(b); }
+  tt = setTimeout(() => t.hidden = true, action ? 8000 : 2800);
+}
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = document.createElement('div'); box.className = 'confetti';
@@ -257,44 +307,113 @@ function confetti() {
 }
 
 /* ---------- navegação ---------- */
-const NAV = [['home','Início','home'],['trilha','Trilha','map'],['revisar','Revisar','cards'],['praticar','Praticar','spark'],['provas','Provas','medal'],['metodo','Método','book'],['perfil','Perfil','user']];
+const NAV = [['home','Início','home'],['trilha','Trilha','map'],['revisar','Revisar','cards'],['praticar','Praticar','spark'],['provas','Provas','medal'],['progresso','Progresso','chart'],['metodo','Método','book'],['perfil','Perfil','user']];
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 function shell() {
-  const p = P(), due = dueCards().length;
+  const p = P(), due = dueCards().length, xpT = p.days[today()] || 0;
   document.body.classList.toggle('kid', p.mode === 'kid');
   document.body.dataset.course = p.course;
   const cur = location.hash.slice(1) || 'home';
   $('#nav').innerHTML = `<a class="brand" href="#home"><span class="logo">${CN().logo}</span><span>Mundo<br>Aberto</span></a>` +
-    NAV.map(([id, t, i]) => `<a href="#${id}" class="${cur === id ? 'on' : ''}" ${cur === id ? 'aria-current="page"' : ''}>${ico(i)}<span>${t}</span>${id === 'revisar' && due ? `<em>${due}</em>` : ''}</a>`).join('');
+    NAV.map(([id, t, i]) => `<a href="#${id}" class="${cur === id ? 'on' : ''}" ${cur === id ? 'aria-current="page"' : ''}>${ico(i)}<span>${t}</span>${id === 'revisar' && due ? `<em>${due}</em>` : ''}</a>`).join('') +
+    `<div class="navfoot small">${installEvt ? `<button class="btn ghost sm" id="inst">${ico('down')} Instalar app</button>` : 'Estude 15 minutos por dia.'}</div>`;
   $('#top').innerHTML = `<div class="seg" role="group" aria-label="Curso">${Object.entries(COURSES).map(([k, c]) => `<button data-course="${k}" aria-pressed="${p.course === k}">${c.t}</button>`).join('')}</div>
-    <div class="stats"><span title="Dias seguidos">${ico('flame')} ${p.streak}</span><span title="Pontos de experiência">${p.xp} XP</span>
-    <a href="#perfil" class="ava" title="${esc(p.name)}">${p.avatar}</a></div>`;
-  $('#top').querySelectorAll('[data-course]').forEach(b => b.onclick = () => { p.course = b.dataset.course; save(); route(); });
+    <div class="stats">
+      <button class="search" id="srch" aria-label="Buscar aula">${ico('search')}<span>Buscar aula</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd></button>
+      <a class="stat fire" href="#progresso" title="Dias seguidos estudando">${ico('flame')} ${p.streak}</a>
+      <a class="stat xp" href="#progresso" title="XP de hoje: ${xpT} de ${p.goal}"><span class="mini-ring" style="--p:${Math.min(100, xpT / p.goal * 100)}"></span>${xpT}/${p.goal} XP</a>
+      <a href="#perfil" class="ava" title="Perfil de ${esc(p.name)}">${p.avatar}</a></div>`;
+  $('#top').querySelectorAll('[data-course]').forEach(b => b.onclick = () => setCourse(b.dataset.course));
+  $('#srch').onclick = openCmd;
+  $('#inst') && ($('#inst').onclick = install);
 }
+const setCourse = c => { P().course = c; save(); route(); };
 function route() {
-  if (!P()) { document.body.classList.remove('kid'); $('#app').classList.add('solo'); return welcome(); }
-  $('#app').classList.remove('solo');
-  const v = location.hash.slice(1) || 'home';
-  shell();
-  (VIEWS[v] || VIEWS.home)();
-  $('#view').focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  const go = () => {
+    if (!P()) { document.body.classList.remove('kid'); $('#app').classList.add('solo'); return welcome(); }
+    $('#app').classList.remove('solo');
+    const v = location.hash.slice(1) || 'home';
+    shell();
+    (VIEWS[v] || VIEWS.home)();
+    $('#view').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+  if (document.startViewTransition && !run && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
 }
 addEventListener('hashchange', route);
+
+/* ---------- busca rápida (Ctrl/⌘ K) ---------- */
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function cmdItems() {
+  const p = P(), out = NAV.map(([id, t]) => ({ g: 'Ir para', t, s: '', go: () => { location.hash = id; } }));
+  Object.entries(COURSES).forEach(([c, C]) => {
+    if (c !== p.course) out.push({ g: 'Trocar de curso', t: 'Estudar ' + C.t, s: '', col: C.cc, go: () => setCourse(c) });
+    modsOf(c).forEach(m => {
+      m.lessons.forEach(l => out.push({ g: 'Aulas', t: l.t, s: `${C.t} · ${m.t}${p.done[l.id] ? ' · feita' : ''}`, col: modColor(m), hay: l.c.map(x => x[0] + ' ' + x[1]).join(' '),
+        go: () => { if (p.course !== c) { p.course = c; save(); route(); } startLesson(l); } }));
+      out.push({ g: 'Provas', t: 'Prova: ' + m.t, s: C.t, col: modColor(m), go: () => { if (p.course !== c) { p.course = c; save(); route(); } startTest(m); } });
+    });
+  });
+  return out;
+}
+function openCmd() {
+  if (!P() || run) return;
+  let dlg = $('#cmd');
+  if (!dlg) {
+    dlg = document.createElement('dialog'); dlg.id = 'cmd'; dlg.setAttribute('aria-label', 'Buscar');
+    dlg.innerHTML = `<div class="cmd-in">${ico('search')}<input id="cmdq" placeholder="Busque uma aula, palavra, prova ou tela" autocomplete="off" role="combobox" aria-controls="cmdl" aria-expanded="true"></div>
+      <ul id="cmdl" role="listbox"></ul><div class="cmd-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></div>`;
+    document.body.append(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+  const items = cmdItems(), q = $('#cmdq'), list = $('#cmdl');
+  let shown = [], sel = 0;
+  const draw = () => {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    shown = items.filter(it => words.every(w => norm(it.t + ' ' + it.s + ' ' + (it.hay || '')).includes(w)));
+    if (!words.length) { const nl = nextLesson(); shown = items.filter(it => it.g === 'Ir para' || it.g === 'Trocar de curso'); shown.unshift({ g: 'Continuar', t: nl.t, s: CN().t + ' · ' + nl.m.t, col: modColor(nl.m), go: () => startLesson(nl) }); }
+    shown = shown.slice(0, 40); sel = Math.min(sel, Math.max(0, shown.length - 1));
+    let g = '';
+    list.innerHTML = shown.length ? shown.map((it, i) => (it.g !== g ? `<li class="grp" role="presentation">${g = it.g}</li>` : '') +
+      `<li role="option" id="co${i}" data-i="${i}" aria-selected="${i === sel}" style="--c:${it.col || 'var(--muted)'}"><i></i><span>${esc(it.t)}</span><small>${esc(it.s)}</small></li>`).join('')
+      : `<li class="grp">Nada encontrado para “${esc(q.value)}”. Tente outra palavra.</li>`;
+    q.setAttribute('aria-activedescendant', shown.length ? 'co' + sel : '');
+    list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+  };
+  const pickIt = i => { const it = shown[i]; if (!it) return; dlg.close(); it.go(); };
+  q.value = ''; q.oninput = () => { sel = 0; draw(); };
+  q.onkeydown = e => {
+    if (e.key === 'ArrowDown') { sel = Math.min(shown.length - 1, sel + 1); draw(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); }
+    else if (e.key === 'Enter') pickIt(sel);
+  };
+  list.onclick = e => { const li = e.target.closest('[data-i]'); li && pickIt(+li.dataset.i); };
+  draw(); dlg.showModal(); q.focus();
+}
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+  else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && !$('#cmd')?.open) { e.preventDefault(); openCmd(); }
+});
+
+/* ---------- instalar e atualizar ---------- */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (P() && !run) shell(); });
+function install() { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; P() && shell(); }); }
 
 /* ---------- telas ---------- */
 function welcome() {
   let av = AVATARS[0], mode = 'adult';
   $('#view').innerHTML = `<section class="welcome">
-    <div class="ticket hero-ticket"><div class="tk-main">
-      <p class="tk-from">Embarque</p><h1>Mundo Aberto</h1>
-      <p class="lead">Inglês e educação financeira em aulas curtas, com áudio, pronúncia corrigida na hora, revisão inteligente e provas. Para adultos e crianças.</p></div>
-      <div class="tk-stub"><span>Destino</span><b>Fluência</b></div></div>
+    <div class="ticket hero-ticket"><div class="tk-art">${guilloche(9)}</div><div class="tk-main">
+      <p class="tk-from">Cartão de embarque</p><h1>Mundo Aberto</h1>
+      <p class="lead">Inglês, espanhol, italiano, coreano e educação financeira em aulas curtas, com áudio, pronúncia corrigida na hora, revisão inteligente e provas. Para adultos e crianças.</p></div>
+      <div class="tk-stub"><span>Destino</span><b>Fluência</b><span>Idiomas</span><b>4 + finanças</b>${barcode('mundo-aberto')}</div></div>
     <form id="np" class="panel">
       <h2>Crie seu perfil</h2>
       <label>Nome<input id="nm" required maxlength="24" autocomplete="nickname" placeholder="Ex.: Ana"></label>
       <fieldset><legend>Quem vai estudar?</legend><div class="seg big" id="md"><button type="button" data-m="adult" aria-pressed="true">Adulto</button><button type="button" data-m="kid" aria-pressed="false">Criança</button></div></fieldset>
-      <fieldset><legend>Escolha um avatar</legend><div class="avs">${AVATARS.map((a, i) => `<button type="button" data-a="${a}" aria-pressed="${!i}">${a}</button>`).join('')}</div></fieldset>
-      <button class="btn big">Começar</button>
+      <fieldset><legend>Escolha um avatar</legend><div class="avs">${AVATARS.map((a, i) => `<button type="button" data-a="${a}" aria-pressed="${!i}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div></fieldset>
+      <button class="btn big">Criar perfil e começar</button>
       <p class="small">Cada pessoa da família pode ter o próprio perfil. O progresso fica salvo neste aparelho.</p>
     </form></section>`;
   $('#md').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; $('#md').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
@@ -307,68 +426,76 @@ function welcome() {
 }
 
 function ticketHTML(l, label) {
-  const p = P(), m = l.m, n = m.lessons.length;
-  return `<div class="ticket" style="--mc:${m.color}">
+  const p = P(), m = l.m, n = m.lessons.length, done = m.lessons.filter(x => p.done[x.id]).length;
+  const seed = 5 + MODULES.indexOf(m) % 6;
+  return `<div class="ticket" style="--mc:${modColor(m)}"><div class="tk-art">${guilloche(seed)}</div>
     <div class="tk-main"><p class="tk-from">${label}</p><h1>${esc(l.t)}</h1>
-      <p class="lead">${esc(m.t)} · aula ${l.i + 1} de ${n}</p>
-      <div class="row"><button class="btn big" data-go="${l.id}">${p.done[l.id] ? 'Refazer aula' : 'Começar aula'}</button></div></div>
-    <div class="tk-stub"><span>Nível</span><b>${esc(m.lvl)}</b><span>Cartões</span><b>${l.c.length}</b></div></div>`;
+      <p class="lead">${esc(m.t)}, aula ${l.i + 1} de ${n}</p>
+      <div class="tk-prog"><i><b style="width:${done / n * 100}%"></b></i><span>${done}/${n} no módulo</span></div>
+      <div class="row"><button class="btn big" data-go="${l.id}">${p.done[l.id] ? 'Refazer aula' : 'Começar aula'}</button><a class="btn ghost" href="#trilha">Ver trilha</a></div></div>
+    <div class="tk-stub"><span>Nível</span><b>${esc(m.lvl)}</b><span>Cartões novos</span><b>${l.c.length}</b><span>Duração</span><b>~${Math.max(3, Math.round((l.c.length * 2 + l.q.length) / 2.5))} min</b>${barcode(l.id)}</div></div>`;
 }
 function bindGo(root = document) { root.querySelectorAll('[data-go]').forEach(b => b.onclick = () => startLesson(ALL[b.dataset.go])); }
 
 function weekBars() {
   const p = P(), ds = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
   const vals = ds.map(d => p.days[fmt(d)] || 0), mx = Math.max(p.goal, ...vals);
-  return `<div class="week">${ds.map((d, i) => `<div><i style="height:${Math.round(vals[i] / mx * 100)}%" class="${vals[i] >= p.goal ? 'hit' : ''}"></i><span>${'DSTQQSS'[d.getDay()]}</span></div>`).join('')}</div>`;
+  return `<div class="week">${ds.map((d, i) => `<div class="${i === 6 ? 'now' : ''}" title="${d.toLocaleDateString('pt-BR', { weekday: 'long' })}: ${vals[i]} XP"><i style="height:${Math.round(vals[i] / mx * 100)}%;animation-delay:${i * 45}ms" class="${vals[i] >= p.goal ? 'hit' : ''}"></i><span>${'DSTQQSS'[d.getDay()]}</span></div>`).join('')}</div>`;
 }
+const courseDone = c => { const ls = modsOf(c).flatMap(m => m.lessons); return [ls.filter(l => P().done[l.id]).length, ls.length]; };
+const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
 
 const VIEWS = {
   home() {
     const p = P(), l = nextLesson(), due = dueCards().length, t = today(), xpT = p.days[t] || 0, d = p.daily[t] || {};
     const pct = Math.min(100, Math.round(xpT / p.goal * 100));
     const tasks = [
-      ['review', due ? `Revisar ${due} cartões` : 'Revisão em dia', '#revisar'],
+      ['review', due ? `Revisar ${due} ${due > 1 ? 'cartões' : 'cartão'}` : 'Revisão em dia', '#revisar'],
       ['lesson', 'Fazer 1 aula nova', null],
       isLang() ? ['speak', 'Treinar pronúncia', '#praticar'] : ['quiz', 'Quiz relâmpago', '#praticar']
     ];
-    $('#view').innerHTML = `<p class="hello">${kid() ? 'Oi' : 'Olá'}, ${esc(p.name)}! ${kid() ? 'Pronto para a aventura?' : 'Sua próxima parada:'}</p>
-      ${ticketHTML(l, 'Próxima parada')}
+    const left = tasks.filter(([k]) => !d[k] && !(k === 'review' && !due)).length;
+    $('#view').innerHTML = `<div class="hello"><h1>${kid() ? 'Oi' : greet()}, ${esc(p.name)}!</h1><span>${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>
+      ${ticketHTML(l, kid() ? 'Próxima aventura' : 'Próxima parada')}
       <section class="grid2">
-        <div class="panel"><h2>Missão de hoje</h2>
-          <div class="goal"><div class="ring" style="--p:${pct}"><b>${xpT}</b><span>de ${p.goal} XP</span></div>
-          <ul class="tasks">${tasks.map(([k, txt, href]) => `<li class="${d[k] ? 'done' : ''}">${href ? `<a href="${href}">${txt}</a>` : `<button class="link" data-go="${l.id}">${txt}</button>`}</li>`).join('')}</ul></div></div>
-        <div class="panel"><h2>Sua semana</h2>${weekBars()}
-          <p class="small">${p.streak ? `${p.streak} ${p.streak > 1 ? 'dias seguidos' : 'dia'} estudando. Volte amanhã para não perder a sequência.` : 'Estude hoje para começar sua sequência de dias.'}</p></div>
+        <div class="panel"><div class="ph2"><h2>Missão de hoje</h2><span class="small">${left ? `faltam ${left}` : 'tudo feito'}</span></div>
+          <div class="goal"><div class="ring" style="--p:${pct}" role="img" aria-label="${xpT} de ${p.goal} XP hoje"><b>${xpT}</b><span>de ${p.goal} XP</span></div>
+          <ul class="tasks">${tasks.map(([k, txt, href]) => `<li class="${d[k] || (k === 'review' && !due) ? 'done' : ''}">${href ? `<a href="${href}">${txt}</a>` : `<button class="link" data-go="${l.id}">${txt}</button>`}</li>`).join('')}</ul></div></div>
+        <div class="panel"><div class="ph2"><h2>Sua semana</h2><a class="small" href="#progresso">Ver progresso</a></div>${weekBars()}
+          <p class="small">${p.streak ? `${p.streak} ${p.streak > 1 ? 'dias seguidos' : 'dia'} estudando. Volte amanhã para manter a sequência.` : 'Estude hoje para começar sua sequência de dias.'}</p></div>
       </section>
-      <section class="panel"><h2>Passaporte</h2><div class="stamps">${mods().map(m => stamp(m)).join('')}</div>
+      <section class="courses" aria-label="Seus cursos">${Object.entries(COURSES).map(([c, C]) => { const [dn, tot] = courseDone(c); return `<button class="course" data-c="${c}" style="--cc:${C.cc}" aria-pressed="${p.course === c}"><span class="cl"><i>${C.logo}</i>${C.t}</span><span class="meter"><b style="width:${tot ? dn / tot * 100 : 0}%"></b></span><small>${dn} de ${tot} aulas</small></button>`; }).join('')}</section>
+      <section class="panel"><div class="ph2"><h2>Passaporte de ${CN().t}</h2><span class="small">${mods().filter(m => p.stamps[m.id]).length} de ${mods().length} carimbos</span></div><div class="stamps">${mods().map(m => stamp(m)).join('')}</div>
         <p class="small">Cada módulo vira um carimbo quando você passa na prova (70% ou mais).</p></section>`;
     bindGo();
+    document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => setCourse(b.dataset.c));
   },
   trilha() {
-    const p = P();
-    $('#view').innerHTML = `<h1 class="title">Trilha de ${COURSES[p.course].t}</h1>` + mods().map(m => {
+    const p = P(), nx = nextLesson();
+    $('#view').innerHTML = `<h1 class="title">Trilha de ${COURSES[p.course].t}</h1><p class="sub">Siga as aulas em ordem ou escolha qualquer uma. As estrelas mostram como você foi em cada aula.</p>` + mods().map(m => {
       const done = m.lessons.filter(l => p.done[l.id]).length;
-      return `<section class="route" style="--mc:${m.color}">
+      return `<section class="route" style="--mc:${modColor(m)}">
         <header><div><h2>${esc(m.t)} <small>${esc(m.lvl)}</small></h2><p>${esc(m.desc)}</p></div>
-          <div class="rt-side"><span>${done}/${m.lessons.length}</span>${p.stamps[m.id] ? stamp(m, true) : ''}<a class="btn ghost sm" href="#provas" data-test="${m.id}">Prova</a></div></header>
-        <ol class="stops">${m.lessons.map(l => `<li class="${p.done[l.id] ? 'done' : ''}"><button data-go="${l.id}"><i>${p.done[l.id] ? '★'.repeat(p.done[l.id]) : l.i + 1}</i><span>${esc(l.t)}</span></button></li>`).join('')}</ol></section>`;
+          <div class="rt-side"><span class="meter" style="--cc:var(--mc)"><b style="width:${done / m.lessons.length * 100}%"></b></span><span>${done}/${m.lessons.length}</span>${p.stamps[m.id] ? stamp(m, true) : ''}<a class="btn ghost sm" href="#provas" data-test="${m.id}">Fazer prova</a></div></header>
+        <ol class="stops">${m.lessons.map(l => `<li class="${p.done[l.id] ? 'done' : l === nx ? 'next' : ''}"><button data-go="${l.id}" aria-label="${esc(l.t)}${p.done[l.id] ? `, ${p.done[l.id]} estrelas` : ''}"><i>${p.done[l.id] ? '★'.repeat(p.done[l.id]) : l.i + 1}</i><span>${esc(l.t)}</span></button></li>`).join('')}</ol></section>`;
     }).join('');
     bindGo();
     document.querySelectorAll('[data-test]').forEach(a => a.onclick = e => { e.preventDefault(); startTest(MODULES.find(m => m.id === a.dataset.test)); });
   },
   revisar() {
     const due = dueCards(), all = myCards();
-    $('#view').innerHTML = `<h1 class="title">Revisar</h1>
+    $('#view').innerHTML = `<h1 class="title">Revisar</h1><p class="sub">Os cartões voltam no dia certo para você não esquecer. Poucos minutos por dia bastam.</p>
       <div class="panel center"><p class="bignum">${due.length}</p><p>${due.length ? 'cartões para revisar hoje' : 'Nada pendente. Sua revisão está em dia!'}</p>
       <div class="row center">${due.length ? '<button class="btn big" id="rv">Revisar agora</button>' : ''}${all.length ? '<button class="btn ghost" id="rx">Treinar cartões aleatórios</button>' : ''}</div>
       ${all.length ? '' : '<p class="small">Faça uma aula para ganhar seus primeiros cartões.</p>'}</div>
       <div class="panel"><h2>Como funciona</h2><p>Cada cartão volta no momento certo: se você errou, volta amanhã; se acertou, o intervalo cresce (1, 2, 4, 7, 15, 30, 60 dias). É a <b>repetição espaçada</b> — a forma mais eficiente de guardar vocabulário na memória de longo prazo.</p>
-      <div class="boxes">${[1,2,3,4,5,6,7].map(b => `<div><b>${all.filter(k => P().cards[k].b === b).length}</b><span>caixa ${b}</span></div>`).join('')}</div></div>`;
+      <div class="boxes">${[1,2,3,4,5,6,7].map(b => `<div style="--b:${b}"><b>${all.filter(k => P().cards[k].b === b).length}</b><span>caixa ${b}</span></div>`).join('')}</div></div>`;
     $('#rv') && ($('#rv').onclick = () => startReview(due));
     $('#rx') && ($('#rx').onclick = () => startReview(shuffle(all).slice(0, 12), true));
   },
   praticar() {
     const en = isLang(), ko = isKo(), have = myCards().length;
+    const TI = { speak: 'mic', free: 'chat', dict: 'ear', write: 'pen', guided: 'book', memory: 'grid', quiz: 'bolt', interest: 'coin', budget: 'pie' };
     const tools = en ? [
       ['speak', 'Treino de pronúncia', 'Frases das suas aulas com correção na hora, palavra por palavra.'],
       ['free', 'Pronúncia livre', 'Digite qualquer frase, ouça e fale. O app mostra o que acertou.'],
@@ -382,23 +509,50 @@ const VIEWS = {
       ['budget', 'Orçamento 50-30-20', 'Divida sua renda em necessidades, desejos e futuro.'],
       ['memory', 'Jogo da memória', 'Encontre os pares de termo e significado.']
     ];
-    $('#view').innerHTML = `<h1 class="title">Praticar</h1><div class="tools">${tools.map(([k, t, d]) => `<button class="tool" data-t="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div><div id="tool"></div>`;
-    document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => TOOLS[b.dataset.t](have));
+    $('#view').innerHTML = `<h1 class="title">Praticar</h1><p class="sub">Treinos rápidos com o que você já aprendeu em ${CN().t}. Escolha um.</p><div class="tools">${tools.map(([k, t, d]) => `<button class="tool" data-t="${k}" aria-pressed="false">${ico(TI[k])}<b>${t}</b><span>${d}</span></button>`).join('')}</div><div id="tool"></div>`;
+    document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b && !['speak', 'dict', 'write', 'quiz'].includes(b.dataset.t))); TOOLS[b.dataset.t](have); });
   },
   provas() {
     const p = P();
-    $('#view').innerHTML = `<h1 class="title">Provas</h1>
+    $('#view').innerHTML = `<h1 class="title">Provas</h1><p class="sub">Uma prova por módulo, sem dicas. Com 70% ou mais você ganha o carimbo no passaporte.</p>
       ${isEn() && !kid() ? `<div class="panel"><h2>Teste de nivelamento</h2><p>20 perguntas de todos os níveis. No fim, indicamos por qual módulo começar.</p><button class="btn" id="place">Fazer teste de nivelamento</button>${p.level ? `<p class="small">Último resultado: comece em <b>${esc(p.level)}</b>.</p>` : ''}</div>` : ''}
-      <div class="tests">${mods().map(m => `<div class="panel" style="--mc:${m.color}"><div class="tst"><div><h2>${esc(m.t)}</h2><p class="small">${m.lessons.length} aulas · nota mínima 70%</p></div>${stamp(m)}</div>
+      <div class="tests">${mods().map(m => `<div class="panel" style="--mc:${modColor(m)}"><div class="tst"><div><h2>${esc(m.t)}</h2><p class="small">${m.lessons.length} aulas, ${m.kid ? 8 : 15} questões</p></div>${stamp(m)}</div>
         <button class="btn ${p.stamps[m.id] ? 'ghost' : ''}" data-m="${m.id}">${p.stamps[m.id] ? `Refazer (melhor: ${p.stamps[m.id]}%)` : 'Fazer prova'}</button></div>`).join('')}</div>
       ${p.tests.length ? `<div class="panel"><h2>Histórico</h2><ul class="hist">${p.tests.slice(-8).reverse().map(t => `<li><span>${esc(t.t)}</span><span>${t.d.split('-').reverse().join('/')}</span><b class="${t.s >= 70 ? 'pass' : 'fail'}">${t.s}%</b></li>`).join('')}</ul></div>` : ''}`;
     document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => startTest(MODULES.find(m => m.id === b.dataset.m)));
     $('#place') && ($('#place').onclick = startPlacement);
   },
+  progresso() {
+    const p = P(), WEEKS = 26, end = new Date(), start = new Date(); start.setDate(end.getDate() - end.getDay() - (WEEKS - 1) * 7);
+    const days = Object.keys(p.days).filter(k => p.days[k] > 0), cells = [];
+    for (let d = new Date(start); cells.length < WEEKS * 7; d.setDate(d.getDate() + 1)) {
+      const k = fmt(d), v = p.days[k] || 0, fut = k > today();
+      const lv = !v ? 0 : v < p.goal / 2 ? 1 : v < p.goal ? 2 : v < p.goal * 2 ? 3 : 4;
+      cells.push(`<i class="l${lv}${k === today() ? ' today' : ''}${fut ? ' fut' : ''}" title="${d.toLocaleDateString('pt-BR')}: ${v} XP"></i>`);
+    }
+    const acc = p.acc && p.acc[1] ? Math.round(p.acc[0] / p.acc[1] * 100) + '%' : '—';
+    const mine = myCards(), master = mine.filter(k => p.cards[k].b >= 5).length;
+    const lessonsDone = Object.keys(p.done).length, best = Math.max(p.best || 0, p.streak);
+    const passed = Object.keys(p.stamps).length;
+    $('#view').innerHTML = `<h1 class="title">Progresso</h1><p class="sub">Tudo o que ${esc(p.name)} já estudou, em todos os cursos.</p>
+      <div class="kpis">
+        <div><span>XP total</span><b>${p.xp.toLocaleString('pt-BR')}</b><small>${days.length} ${days.length === 1 ? 'dia' : 'dias'} de estudo</small></div>
+        <div><span>Sequência</span><b>${p.streak} ${p.streak === 1 ? 'dia' : 'dias'}</b><small>recorde: ${best}</small></div>
+        <div><span>Aulas concluídas</span><b>${lessonsDone}</b><small>${passed} ${passed === 1 ? 'carimbo' : 'carimbos'}</small></div>
+        <div><span>Acertos nos exercícios</span><b class="acc">${acc}</b><small>${p.acc ? p.acc[1] : 0} respostas</small></div>
+        <div><span>Cartões dominados</span><b>${master}</b><small>de ${mine.length} em ${CN().t}</small></div>
+      </div>
+      <div class="panel"><div class="ph2"><h2>Calendário de estudo</h2><span class="small">últimas ${WEEKS} semanas</span></div>
+        <div class="heat"><div class="wd" aria-hidden="true">${['D', '', 'T', '', 'Q', '', 'S'].map(x => `<span>${x}</span>`).join('')}</div><div class="cells" role="img" aria-label="Dias estudados nas últimas ${WEEKS} semanas: ${cells.filter(c => !c.includes('l0')).length}">${cells.join('')}</div></div>
+        <div class="legend">Menos <i style="background:var(--soft)"></i><i style="background:color-mix(in srgb,var(--ok) 30%,var(--soft))"></i><i style="background:color-mix(in srgb,var(--ok) 55%,var(--soft))"></i><i style="background:color-mix(in srgb,var(--ok) 80%,var(--soft))"></i><i style="background:var(--ok)"></i> Mais. A cor mais forte marca os dias de meta batida.</div></div>
+      <div class="panel"><h2>Aulas por curso</h2><div class="cprog">${Object.entries(COURSES).map(([c, C]) => { const [dn, tot] = courseDone(c); return `<div><b>${C.t}</b><span class="meter" style="--cc:${C.cc}"><b style="width:${tot ? dn / tot * 100 : 0}%"></b></span><span>${dn} de ${tot} (${tot ? Math.round(dn / tot * 100) : 0}%)</span></div>`; }).join('')}</div></div>
+      ${p.tests.length ? `<div class="panel"><h2>Últimas provas</h2><ul class="hist">${p.tests.slice(-6).reverse().map(t => `<li><span>${esc(t.t)}</span><span>${t.d.split('-').reverse().join('/')}</span><b class="${t.s >= 70 ? 'pass' : 'fail'}">${t.s}%</b></li>`).join('')}</ul></div>` : ''}`;
+    const hc = document.querySelector('.heat .cells'); hc.scrollLeft = hc.scrollWidth;
+  },
   metodo() { $('#view').innerHTML = $('#tpl-metodo').innerHTML; },
   perfil() {
     const p = P();
-    $('#view').innerHTML = `<h1 class="title">Perfil</h1>
+    $('#view').innerHTML = `<h1 class="title">Perfil</h1><p class="sub">Perfis da família, voz, metas, aparência e backup.</p>
       <div class="panel"><h2>Quem está estudando</h2><div class="profiles">${db.profiles.map(x => `<button data-p="${x.id}" aria-pressed="${x.id === p.id}"><span class="ava">${x.avatar}</span>${esc(x.name)}<small>${x.mode === 'kid' ? 'Criança' : 'Adulto'} · ${x.xp} XP</small></button>`).join('')}
         <button id="addp"><span class="ava">＋</span>Novo perfil</button></div></div>
       <form class="panel" id="cfg"><h2>Configurações de ${esc(p.name)}</h2>
@@ -409,12 +563,22 @@ const VIEWS = {
         <label>Velocidade da voz: <output id="c-ro">${p.rate}</output><input type="range" id="c-rt" min="0.5" max="1.2" step="0.05" value="${p.rate}"></label>
         <label>Meta diária<select id="c-gl">${[20, 30, 50, 80, 120].map(g => `<option value="${g}">${g} XP (${Math.round(g / 5)} min)</option>`).join('')}</select></label>
         <div class="row"><button class="btn">Salvar</button><button type="button" class="btn ghost" id="tv">${ico('sound')} Testar voz</button></div></form>
+      <div class="panel"><h2>Aparência e sons</h2>
+        <fieldset><legend>Tema</legend><div class="seg" id="th" style="display:inline-flex">${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']].map(([k, t]) => `<button type="button" data-th="${k}" aria-pressed="${(db.theme || 'auto') === k}">${t}</button>`).join('')}</div></fieldset>
+        <label class="switch">Sons de acerto e erro<input type="checkbox" id="sfx" ${p.sfx !== false ? 'checked' : ''}></label>
+        <label class="switch">Vibrar no celular<input type="checkbox" id="vib" ${p.vib !== false ? 'checked' : ''}></label>
+        ${installEvt ? `<div class="row"><button class="btn" id="inst2">${ico('down')} Instalar o app neste aparelho</button></div>` : ''}
+        <p class="small" style="margin-top:12px">Atalhos no computador: <kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd> busca qualquer aula. Nas aulas, <kbd>1</kbd>–<kbd>4</kbd> escolhem a resposta e <kbd>Enter</kbd> continua.</p></div>
       <div class="panel"><h2>Backup do progresso</h2><p class="small">O progresso fica salvo neste aparelho. Para levar para outro (celular, tablet), copie o código e cole no outro aparelho.</p>
         <div class="row"><button class="btn ghost" id="exp">Copiar backup</button><button class="btn ghost" id="dl">Baixar arquivo</button></div>
         <label>Colar backup<textarea id="imp" rows="3" placeholder="Cole aqui o código do backup"></textarea></label>
         <div class="row"><button class="btn ghost" id="impb">Restaurar backup</button><button class="btn danger" id="del">Apagar este perfil</button></div></div>`;
     $('#c-md').value = p.mode; $('#c-vc').value = p.voice; $('#c-es').value = p.esv || 'es-ES'; $('#c-gl').value = p.goal;
     $('#c-rt').oninput = e => $('#c-ro').textContent = e.target.value;
+    $('#th').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; db.theme = b.dataset.th; save(); applyTheme(); $('#th').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    $('#sfx').onchange = e => { p.sfx = e.target.checked; save(); if (p.sfx) beep(true); };
+    $('#vib').onchange = e => { p.vib = e.target.checked; save(); };
+    $('#inst2') && ($('#inst2').onclick = install);
     $('#tv').onclick = () => { p.rate = +$('#c-rt').value; p.voice = $('#c-vc').value; p.esv = $('#c-es').value; say(CN().hi); };
     $('#cfg').onsubmit = e => { e.preventDefault(); Object.assign(p, { name: $('#c-nm').value.trim() || p.name, mode: $('#c-md').value, voice: $('#c-vc').value, esv: $('#c-es').value, rate: +$('#c-rt').value, goal: +$('#c-gl').value }); save(); toast('Configurações salvas.'); route(); };
     document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { db.current = b.dataset.p; save(); location.hash = 'home'; route(); });
@@ -431,7 +595,7 @@ const VIEWS = {
 };
 function stamp(m, mini) {
   const s = P().stamps[m.id];
-  return `<span class="stamp ${s ? 'got' : ''} ${mini ? 'mini' : ''}" style="--mc:${m.color}" title="${esc(m.t)}${s ? ' — ' + s + '%' : ''}"><b>${esc(m.t)}</b><small>${s ? s + '%' : esc(m.lvl)}</small></span>`;
+  return `<span class="stamp ${s ? 'got' : ''} ${mini ? 'mini' : ''}" style="--mc:${modColor(m)}" title="${esc(m.t)}${s ? ' — ' + s + '%' : ''}"><b>${esc(m.t)}</b><small>${s ? s + '%' : esc(m.lvl)}</small></span>`;
 }
 
 /* ---------- ferramentas ---------- */
@@ -566,11 +730,21 @@ function buildExercises(l) {
 /* ---------- player (aulas, provas, treinos) ---------- */
 let run = null;
 function openPlayer(r) {
-  run = Object.assign({ i: 0, ok: 0, bad: 0, wrong: [], xp: 0 }, r);
+  run = Object.assign({ i: 0, ok: 0, bad: 0, wrong: [], xp: 0, streak: 0, top: 0, t0: Date.now() }, r);
   $('#player').hidden = false; document.body.classList.add('playing');
-  $('#player').innerHTML = `<div class="ph"><button class="x" id="px" aria-label="Sair">${ico('x')}</button><div class="pbar"><i id="pb"></i></div><span id="pc"></span></div><div id="pbody" class="pbody"></div><div id="pfoot" class="pfoot"></div>`;
-  $('#px').onclick = closePlayer;
+  $('#player').innerHTML = `<div class="ph"><button class="x" id="px" aria-label="Sair">${ico('x')}</button><div class="pbar" role="progressbar" aria-label="Progresso da atividade"><i id="pb"></i></div><span class="combo" id="cb" aria-live="polite"></span><span id="pc"></span></div><div id="pbody" class="pbody"></div><div id="pfoot" class="pfoot"></div>`;
+  $('#px').onclick = askLeave;
   step();
+}
+/* sair no meio pede confirmação, para não perder a aula sem querer */
+function askLeave() {
+  if (!run || run.i === 0 || run.i >= run.steps.length || $('#leave')) return closePlayer();
+  const what = { lesson: 'aula', test: 'prova', place: 'teste', review: 'revisão', drill: 'treino' }[run.kind];
+  const box = document.createElement('div'); box.className = 'leave'; box.id = 'leave';
+  box.innerHTML = `<div class="panel" role="alertdialog" aria-labelledby="lvt"><h2 id="lvt">Sair ${what === 'revisão' ? 'da' : 'do'} ${what}?</h2><p>${run.kind === 'review' ? 'Os cartões que você já respondeu ficam salvos.' : 'O que você fez até aqui não será contado.'}</p>
+    <div class="row"><button class="btn" id="lvn">Continuar estudando</button><button class="btn ghost" id="lvy">Sair</button></div></div>`;
+  $('#player').append(box);
+  $('#lvn').onclick = () => box.remove(); $('#lvy').onclick = closePlayer; $('#lvn').focus();
 }
 function closePlayer() { speechSynthesis.cancel(); run = null; $('#player').hidden = true; $('#player').innerHTML = ''; document.body.classList.remove('playing'); route(); }
 function startLesson(l) {
@@ -608,6 +782,7 @@ function startReview(keys, extra) {
 function step() {
   const r = run, st = r.steps[r.i];
   $('#pb').style.width = (r.i / r.steps.length * 100) + '%';
+  $('#pb').parentNode.setAttribute('aria-valuenow', Math.round(r.i / r.steps.length * 100));
   $('#pc').textContent = `${Math.min(r.i + 1, r.steps.length)}/${r.steps.length}`;
   const body = $('#pbody'), foot = $('#pfoot');
   foot.innerHTML = ''; foot.className = 'pfoot';
@@ -616,7 +791,7 @@ function step() {
   const next = (lbl = 'Continuar') => { foot.innerHTML = `<button class="btn big" id="nx">${lbl}</button>`; $('#nx').onclick = advance; $('#nx').focus(); };
   const en = isLang(), L = lang();
   if (st.type === 'intro') {
-    body.innerHTML = `<div class="intro" style="--mc:${st.l.m.color}"><p class="tk-from">${esc(st.l.m.t)} · aula ${st.l.i + 1}</p><h1>${esc(st.l.t)}</h1><div class="explain">${st.l.intro}</div>
+    body.innerHTML = `<div class="intro" style="--mc:${modColor(st.l.m)}"><p class="tk-from">${esc(st.l.m.t)} · aula ${st.l.i + 1}</p><h1>${esc(st.l.t)}</h1><div class="explain">${st.l.intro}</div>
       <p class="small">${kid() ? 'Ouça, repita em voz alta e divirta-se!' : 'Primeiro você vê e ouve os exemplos; depois pratica até fixar.'}</p></div>`;
     return next('Vamos lá');
   }
@@ -649,7 +824,7 @@ function step() {
   }
   if (st.type === 'choice') {
     body.innerHTML = `<div class="ex">${st.prompt}${st.say || st.listen ? `<button class="btn ghost hear" id="hs">${ico('sound')} Ouvir</button>` : ''}
-      <div class="opts ${st.pic ? 'pics' : ''}">${st.opts.map((o, j) => `<button data-o="${j}" ${!st.pic && en && st.a === st.after ? `lang="${L}"` : ''}>${esc(o)}</button>`).join('')}</div></div>`;
+      <div class="opts ${st.pic ? 'pics' : ''}">${st.opts.map((o, j) => `<button data-o="${j}" data-k="${j + 1}" ${!st.pic && en && st.a === st.after ? `lang="${L}"` : ''}>${esc(o)}</button>`).join('')}</div></div>`;
     if (st.say) { $('#hs').onclick = () => say(st.say); say(st.say); }
     body.querySelectorAll('[data-o]').forEach(btn => btn.onclick = () => {
       const v = st.opts[+btn.dataset.o], ok = v === st.a;
@@ -710,6 +885,10 @@ function answer(ok, correct, why, quiet) {
   const r = run, st = r.steps[r.i];
   if (r.kind === 'place') { const b = r.byMod[st.mod] = r.byMod[st.mod] || [0, 0]; b[1]++; if (ok) b[0]++; }
   if (ok) r.ok++; else { r.bad++; r.wrong.push([correct, why || '']); }
+  if (r.kind !== 'place') track(ok);
+  r.streak = ok ? r.streak + 1 : 0; r.top = Math.max(r.top, r.streak);
+  const cb = $('#cb');
+  if (cb && r.kind !== 'test' && r.kind !== 'place') { cb.innerHTML = r.streak >= 3 ? `${ico('flame')}${r.streak}` : ''; cb.title = r.streak >= 3 ? `${r.streak} acertos seguidos` : ''; cb.classList.remove('bump'); void cb.offsetWidth; r.streak >= 3 && cb.classList.add('bump'); }
   if (st.k && P().cards[st.k] && r.kind !== 'test') grade(st.k, ok ? 2 : 0);
   if (r.kind === 'test' || r.kind === 'place') { setTimeout(advance, 350); return; }
   if (!quiet) beep(ok);
@@ -717,8 +896,8 @@ function answer(ok, correct, why, quiet) {
   if (ok) r.xp += st.retry ? 1 : 2;
   const foot = $('#pfoot');
   foot.className = 'pfoot ' + (ok ? 'good' : 'bad');
-  const praise = kid() ? pick(['Muito bem!', 'Incrível!', 'Você é demais!', 'Isso aí!']) : pick(['Correto!', 'Isso mesmo!', 'Perfeito!']);
-  foot.innerHTML = `<div class="fb"><b>${ok ? praise : 'Resposta certa:'}</b>${ok ? '' : `<span>${esc(correct)}</span>`}${why ? `<small>${esc(why)}</small>` : ''}</div><button class="btn big" id="nx">Continuar</button>`;
+  const praise = r.streak >= 5 ? `${r.streak} seguidas!` : kid() ? pick(['Muito bem!', 'Incrível!', 'Você é demais!', 'Isso aí!']) : pick(['Correto!', 'Isso mesmo!', 'Perfeito!']);
+  foot.innerHTML = `<div class="fb"><b>${ok ? praise : 'Resposta certa:'}</b>${ok ? '' : `<span>${esc(correct)}</span>`}${why ? `<small>${esc(why)}</small>` : ''}</div><span class="hint"><kbd>Enter</kbd></span><button class="btn big" id="nx">Continuar</button>`;
   $('#nx').onclick = advance; $('#nx').focus();
 }
 function advance() { run.i++; step(); }
@@ -757,11 +936,13 @@ function finish() {
     const start = order.find(id => { const b = r.byMod[id] || [0, 1]; return b[0] / b[1] < .75; }) || 'exp';
     const m = MODULES.find(x => x.id === start); p.level = m.t; save();
     head = `<div class="grade pass">${pct}%</div><h1>Comece pelo módulo ${esc(m.t)}</h1><p class="lead">Acertos por nível:</p>
-      <div class="bars lv">${order.map(id => { const b = r.byMod[id] || [0, 1], mm = MODULES.find(x => x.id === id); return `<div><span>${esc(mm.t)}</span><p><i style="width:${b[0] / b[1] * 100}%;background:${mm.color}"></i></p><b>${b[0]}/${b[1]}</b></div>`; }).join('')}</div>`;
+      <div class="bars lv">${order.map(id => { const b = r.byMod[id] || [0, 1], mm = MODULES.find(x => x.id === id); return `<div><span>${esc(mm.t)}</span><p><i style="width:${b[0] / b[1] * 100}%;background:${modColor(mm)}"></i></p><b>${b[0]}/${b[1]}</b></div>`; }).join('')}</div>`;
     foot.innerHTML = `<button class="btn big" id="cl">Ver trilha</button>`;
     location.hash = 'trilha';
   }
   if (r.wrong.length && r.kind !== 'review') extra = `<div class="panel"><h2>Para revisar</h2><ul class="fix">${r.wrong.slice(0, 8).map(([c, w]) => `<li><button class="chip" data-w="${esc(String(c).split(' — ')[0].split(' = ')[0])}">${ico('sound')}</button> <b>${esc(c)}</b> ${w ? `<small>${esc(w)}</small>` : ''}</li>`).join('')}</ul></div>`;
+  const secs = Math.round((Date.now() - r.t0) / 1000), mins = Math.floor(secs / 60);
+  if (r.kind !== 'place' && total) head += `<div class="kpis"><div><span>Acertos</span><b>${pct}%</b></div><div><span>Melhor sequência</span><b>${r.top}</b></div><div><span>Tempo</span><b>${mins ? mins + ' min ' : ''}${secs % 60} s</b></div></div>`;
   body.className = 'pbody t-end';
   body.innerHTML = `<div class="end">${head}</div>${extra}`;
   body.querySelectorAll('[data-w]').forEach(b => b.onclick = () => say(b.dataset.w));
@@ -771,7 +952,11 @@ function finish() {
 
 document.addEventListener('keydown', e => {
   if (!run) return;
-  if (e.key === 'Escape') closePlayer();
+  if (e.key === 'Escape') { if ($('#leave')) $('#leave').remove(); else askLeave(); return; }
+  if ($('#leave')) return;
+  if (e.key === 'Enter' && !e.repeat && !/BUTTON|TEXTAREA/.test(document.activeElement?.tagName) && document.activeElement?.id !== 'wa') {
+    const b = $('#nx') || $('#ck') || $('#show') || $('#sk'); if (b) { e.preventDefault(); b.click(); }
+  }
   if (/^[1-4]$/.test(e.key) && document.activeElement?.tagName !== 'INPUT') { const b = document.querySelector(`#pbody [data-o="${+e.key - 1}"]`); b && !b.disabled && b.click(); }
 });
 

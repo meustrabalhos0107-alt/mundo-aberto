@@ -27,6 +27,10 @@ O progresso fica salvo em cada aparelho. Para levar de um aparelho para outro, u
 | Provas | Prova de cada módulo (70% para aprovar e ganhar o carimbo no passaporte) e teste de nivelamento de inglês. |
 | Finanças | Kids, Básico, Intermediário e Avançado, simulador de juros compostos e calculadora 50-30-20. |
 | Modo Criança | Figuras, botões maiores, aulas mais curtas e comemorações. |
+| Progresso | Calendário de estudo de 26 semanas, recorde de sequência, porcentagem de acertos, cartões dominados e aulas por curso. |
+| Busca rápida | `Ctrl K` (ou `/`) encontra qualquer aula, prova ou palavra em todos os cursos. |
+| Aparência | Tema automático, claro ou escuro; sons e vibração podem ser desligados no Perfil. |
+| Atalhos nas aulas | `1` a `4` escolhem a resposta, `Enter` continua, `Esc` pergunta se quer sair. |
 
 ## Como adicionar aulas
 O conteúdo fica em arquivos simples: `data.js` (inglês), `espanhol.js`, `italiano.js`, `coreano.js` e `financas.js`. Copie um bloco de aula e edite:
@@ -36,6 +40,6 @@ O conteúdo fica em arquivos simples: `data.js` (inglês), `espanhol.js`, `itali
  c:[['frase no idioma','tradução','emoji opcional']],
  q:[['Pergunta', ['RESPOSTA CERTA','errada','errada'], 'explicação']]}
 ```
-A primeira alternativa de cada pergunta é sempre a correta (o app embaralha). Use um `id` novo e único. Depois de editar, aumente a versão em `sw.js` (`mundo-aberto-v5`) para os aparelhos baixarem o conteúdo novo.
+A primeira alternativa de cada pergunta é sempre a correta (o app embaralha). Use um `id` novo e único. Depois de editar, aumente a versão em `sw.js` (`mundo-aberto-v6`) para os aparelhos baixarem o conteúdo novo.
 
 O conteúdo de finanças é educativo e geral; regras de impostos e de produtos mudam. Confira sempre as regras atuais.
