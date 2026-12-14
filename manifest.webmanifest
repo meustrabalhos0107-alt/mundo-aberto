@@ -1,0 +1,19 @@
+{
+  "name": "Rota Fácil — idiomas e finanças",
+  "short_name": "Rota Fácil",
+  "description": "Inglês, espanhol, italiano, coreano e educação financeira com aulas curtas, pronúncia corrigida na hora, revisão espaçada e provas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E63B2E",
+  "lang": "pt-BR",
+  "categories": ["education", "finance"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

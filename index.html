@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rota Fácil — idiomas e finanças</title>
+<meta name="description" content="Aprenda inglês, espanhol, italiano, coreano e educação financeira com aulas curtas, áudio, pronúncia corrigida na hora, revisão espaçada e provas. Para adultos e crianças.">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#E63B2E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <nav id="nav" aria-label="Menu principal"></nav>
+  <header id="top"></header>
+  <main id="view" tabindex="-1"><p>Carregando…</p></main>
+</div>
+<div id="player" hidden role="dialog" aria-modal="true" aria-label="Atividade"></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<template id="tpl-metodo">
+<div class="method">
+  <h1 class="title">Como você vai aprender</h1>
+  <div class="panel">
+    <h2>15 minutos por dia valem mais que 3 horas no domingo</h2>
+    <p>O app junta as técnicas com mais evidência em aprendizagem de idiomas e em educação em geral. Você não precisa pensar nelas: cada aula já segue a ordem certa.</p>
+    <ol class="steps">
+      <li><div><b>Entrada compreensível.</b> Você primeiro vê e ouve frases reais que quase entende, com tradução e figura. É assim que crianças aprendem a língua materna (hipótese de Krashen, “i+1”).</div></li>
+      <li><div><b>Blocos prontos (chunks).</b> Em vez de palavras soltas, você aprende frases inteiras como <i>Nice to meet you</i>. Elas viram “peças” que você usa sem traduzir.</div></li>
+      <li><div><b>Recuperação ativa.</b> Tentar lembrar a resposta (e às vezes errar) fixa muito mais do que reler. Por isso cada aula termina com exercícios variados.</div></li>
+      <li><div><b>Repetição espaçada.</b> Cada cartão volta logo antes de você esquecer: 1, 2, 4, 7, 15, 30 e 60 dias. A aba Revisar cuida disso sozinha.</div></li>
+      <li><div><b>Falar desde o primeiro dia.</b> O microfone compara sua fala com a frase, pinta cada palavra de verde ou vermelho na hora e dá uma dica para o som que errou. Imitar o áudio em voz alta (shadowing) melhora pronúncia e escuta.</div></li>
+      <li><div><b>Mistura de habilidades.</b> Ouvir, ler, montar frases, escrever e falar no mesmo treino. Variar o tipo de exercício (intercalação) deixa o aprendizado mais firme.</div></li>
+      <li><div><b>Provas e carimbos.</b> No fim de cada módulo, uma prova sem dicas mostra o que você realmente domina. Com 70% você ganha o carimbo no passaporte.</div></li>
+      <li><div><b>Pequenas vitórias.</b> Meta diária, sequência de dias e estrelas mantêm a motivação — principalmente das crianças.</div></li>
+    </ol>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>Para adultos</h2>
+      <p>Comece pelo <b>teste de nivelamento</b> (aba Provas, curso de Inglês). Faça a revisão primeiro, depois uma aula nova, e termine falando em voz alta. Use o Inglês com o que você já gosta: séries com legenda no idioma, músicas e podcasts.</p></div>
+    <div class="panel"><h2>Para crianças</h2>
+      <p>O modo Criança usa figuras, botões maiores, aulas curtas e comemora cada acerto. Estude junto: aponte objetos pela casa e diga o nome no idioma, cante e transforme a aula em brincadeira. 10 minutos por dia bastam.</p></div>
+  </div>
+  <div class="panel"><h2>Ferramentas gratuitas para ir além</h2>
+    <ul class="links">
+      <li><a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a>: ouça qualquer palavra em milhares de vídeos reais.</li>
+      <li><a href="https://dictionary.cambridge.org/pt/" target="_blank" rel="noopener">Cambridge Dictionary</a>: definições, exemplos e áudio americano e britânico.</li>
+      <li><a href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener">BBC Learning English</a>: aulas curtas, notícias e pronúncia.</li>
+      <li><a href="https://learnenglishkids.britishcouncil.org" target="_blank" rel="noopener">LearnEnglish Kids (British Council)</a>: jogos, histórias e músicas para crianças.</li>
+      <li><a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a>: cartões com repetição espaçada para criar os seus.</li>
+      <li><a href="https://elllo.org" target="_blank" rel="noopener">ELLLO</a>: milhares de áudios curtos com transcrição para treinar a escuta.</li>
+      <li><a href="https://cvc.cervantes.es" target="_blank" rel="noopener">Centro Virtual Cervantes</a>: recursos oficiais de espanhol.</li>
+      <li><a href="https://www.koreanclass101.com" target="_blank" rel="noopener">KoreanClass101</a> e <a href="https://www.howtostudykorean.com" target="_blank" rel="noopener">How to Study Korean</a>: aprofundar o coreano.</li>
+      <li><a href="https://www.bcb.gov.br/cidadaniafinanceira" target="_blank" rel="noopener">Banco Central — Cidadania Financeira</a>: cursos e materiais gratuitos.</li>
+      <li><a href="https://www.tesourodireto.com.br" target="_blank" rel="noopener">Tesouro Direto</a>: simulador oficial de títulos públicos.</li>
+    </ul>
+  </div>
+  <div class="panel"><h2>Dicas para a pronúncia funcionar</h2>
+    <p>O reconhecimento de fala funciona melhor no <b>Chrome</b> ou no <b>Edge</b> (no computador e no Android) e no Safari atualizado (iPhone e iPad). Permita o uso do microfone quando o navegador pedir e fale num lugar sem muito barulho.</p>
+  </div>
+</div>
+</template>
+
+<script src="data.js"></script>
+<script src="espanhol.js"></script>
+<script src="italiano.js"></script>
+<script src="coreano.js"></script>
+<script src="financas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
